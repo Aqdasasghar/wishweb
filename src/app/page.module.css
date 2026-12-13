@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   WishWeb  |  Codeverza
+   WishWeb  |  Codeverza  — Fully Responsive
 ═══════════════════════════════════════════════════════ */
 
 .root {
@@ -92,167 +92,109 @@
 }
 
 /* ══════════════════════════════════════════════════════
-   DOOR  — full-screen wooden door
+   DOOR
 ══════════════════════════════════════════════════════ */
 .doorWrap {
   position:fixed; inset:0; z-index:10;
   display:flex; align-items:center; justify-content:center;
   perspective:1100px; perspective-origin:50% 48%;
 }
-
-/* The whole door unit (frame + slab) */
 .doorUnit {
   position:relative;
-  width: min(62vw, 340px);
-  height: min(93vw, 510px);
+  width: clamp(220px, 55vw, 340px);
+  height: clamp(330px, 82vw, 510px);
 }
-
-/* Frame */
 .doorFrame {
-  position:absolute;
-  inset:-18px -18px -18px -18px;
+  position:absolute; inset:-18px;
   border-radius:3px;
   background-image:
-    repeating-linear-gradient(177deg,
-      transparent 0px,transparent 9px,
-      rgba(0,0,0,0.18) 9px,rgba(0,0,0,0.18) 10px),
+    repeating-linear-gradient(177deg, transparent 0px,transparent 9px, rgba(0,0,0,0.18) 9px,rgba(0,0,0,0.18) 10px),
     linear-gradient(90deg,#2e0d04 0%,#5a2808 15%,#7a3a10 35%,#8b4513 50%,#7a3a10 65%,#5a2808 85%,#2e0d04 100%);
-  box-shadow:
-    0 0 0 4px #1a0802,
-    0 0 60px rgba(0,0,0,0.95),
-    inset 0 0 20px rgba(0,0,0,0.5);
+  box-shadow: 0 0 0 4px #1a0802, 0 0 60px rgba(0,0,0,0.95), inset 0 0 20px rgba(0,0,0,0.5);
 }
-/* Frame inner bevel */
 .doorFrame::after {
-  content:'';
-  position:absolute;
-  inset:8px;
-  border:2px solid rgba(180,100,40,0.25);
-  border-radius:1px;
-  pointer-events:none;
+  content:''; position:absolute; inset:8px;
+  border:2px solid rgba(180,100,40,0.25); border-radius:1px; pointer-events:none;
 }
-
-/* Slab — pivots on left */
 .doorSlab {
   position:absolute; inset:0;
   transform-origin:0% 50%;
   transform-style:preserve-3d;
   transition:transform 2.0s cubic-bezier(0.22,0.6,0.1,1);
-  cursor:pointer;
-  will-change:transform;
+  cursor:pointer; will-change:transform;
 }
-.doorSlabOpen {
-  transform:perspective(1100px) rotateY(-85deg);
-}
-
-/* Door face */
+.doorSlabOpen { transform:perspective(1100px) rotateY(-85deg); }
 .doorFace {
   position:absolute; inset:0; border-radius:1px; overflow:hidden;
   background-image:
-    repeating-linear-gradient(178.5deg,
-      transparent 0px,transparent 11px,
-      rgba(0,0,0,0.09) 11px,rgba(0,0,0,0.09) 12px),
-    linear-gradient(180deg,
-      #6a2f0c 0%,#8b4513 18%,#7a380f 36%,#8b4513 54%,#7a380f 72%,#8b4513 88%,#6a2f0c 100%);
+    repeating-linear-gradient(178.5deg, transparent 0px,transparent 11px, rgba(0,0,0,0.09) 11px,rgba(0,0,0,0.09) 12px),
+    linear-gradient(180deg,#6a2f0c 0%,#8b4513 18%,#7a380f 36%,#8b4513 54%,#7a380f 72%,#8b4513 88%,#6a2f0c 100%);
 }
-/* Specular sheen */
 .doorFace::before {
-  content:'';
-  position:absolute; inset:0;
+  content:''; position:absolute; inset:0;
   background:linear-gradient(105deg,rgba(255,220,160,0.12) 0%,transparent 45%,rgba(0,0,0,0.08) 100%);
   pointer-events:none;
 }
-
-/* Raised panels */
 .doorPanel {
   position:absolute; left:9%; right:9%; border-radius:3px;
   background-image:
-    repeating-linear-gradient(178.5deg,
-      transparent 0px,transparent 10px,
-      rgba(0,0,0,0.07) 10px,rgba(0,0,0,0.07) 11px),
+    repeating-linear-gradient(178.5deg, transparent 0px,transparent 10px, rgba(0,0,0,0.07) 10px,rgba(0,0,0,0.07) 11px),
     linear-gradient(180deg,#5a2608 0%,#703210 50%,#5a2608 100%);
   border:1px solid rgba(0,0,0,0.35);
-  box-shadow:
-    inset 0 1px 3px rgba(255,190,100,0.12),
-    0 2px 6px rgba(0,0,0,0.6),
-    inset 0 -1px 2px rgba(0,0,0,0.3);
+  box-shadow: inset 0 1px 3px rgba(255,190,100,0.12), 0 2px 6px rgba(0,0,0,0.6), inset 0 -1px 2px rgba(0,0,0,0.3);
 }
-.panelTop    { top:6%;  height:26%; }
-.panelMid    { top:36%; height:16%; }
-.panelBot    { top:57%; height:30%; }
-
-/* Rails */
+.panelTop { top:6%; height:26%; }
+.panelMid { top:36%; height:16%; }
+.panelBot { top:57%; height:30%; }
 .doorRail {
   position:absolute; left:5%; right:5%; height:3px;
   background:linear-gradient(90deg,transparent,rgba(0,0,0,0.5) 20%,rgba(0,0,0,0.5) 80%,transparent);
-  box-shadow:0 1px 2px rgba(255,180,80,0.08);
 }
-
-/* Knob plate */
 .knobPlate {
-  position:absolute;
-  right:11%; top:46%;
+  position:absolute; right:11%; top:46%;
   width:18px; height:34px; border-radius:3px;
   background:linear-gradient(180deg,#c09000,#8b6a00,#c09000);
-  box-shadow:0 2px 6px rgba(0,0,0,0.7), inset 0 1px 2px rgba(255,230,80,0.3);
+  box-shadow:0 2px 6px rgba(0,0,0,0.7);
 }
-/* Keyhole */
 .knobPlate::after {
-  content:'';
-  position:absolute; bottom:5px; left:50%; transform:translateX(-50%);
+  content:''; position:absolute; bottom:5px; left:50%; transform:translateX(-50%);
   width:5px; height:7px; border-radius:50% 50% 0 0;
-  background:rgba(0,0,0,0.6);
-  box-shadow:0 4px 0 1px rgba(0,0,0,0.6);
+  background:rgba(0,0,0,0.6); box-shadow:0 4px 0 1px rgba(0,0,0,0.6);
 }
-
-/* Knob ball */
 .doorKnob {
-  position:absolute;
-  right:7%; top:47.5%;
+  position:absolute; right:7%; top:47.5%;
   width:30px; height:30px; border-radius:50%;
   background:radial-gradient(circle at 32% 30%, #fff9d0,#ffd700 45%,#b8860b 100%);
   box-shadow:0 3px 10px rgba(0,0,0,0.7), 0 0 0 2px #8b6a00;
   animation:knobGlow 2.5s ease-in-out infinite;
-  will-change:box-shadow;
   z-index:2;
 }
 @keyframes knobGlow {
   0%,100%{ box-shadow:0 3px 10px rgba(0,0,0,0.7),0 0 0 2px #8b6a00,0 0 10px rgba(255,215,0,0.3); }
   50%    { box-shadow:0 3px 10px rgba(0,0,0,0.7),0 0 0 2px #8b6a00,0 0 26px rgba(255,215,0,0.7); }
 }
-
-/* Door thickness — right edge visible when rotating */
 .doorEdge {
   position:absolute; top:0; right:-8px; bottom:0; width:8px;
   background:linear-gradient(90deg,#4a1e06,#2e0d04);
   transform:rotateY(90deg); transform-origin:left center;
 }
-
-/* Door back — golden warm room light seen when open */
 .doorBack {
   position:absolute; inset:0;
   background:radial-gradient(ellipse at 50% 40%, rgba(255,245,220,0.95) 0%, rgba(255,220,140,0.6) 50%, rgba(200,140,40,0.2) 100%);
-  transform:rotateY(180deg);
-  backface-visibility:visible;
+  transform:rotateY(180deg); backface-visibility:visible;
 }
-
-/* Light seeping from behind door — natural white, fades in */
 .doorLight {
   position:fixed; inset:0; z-index:9; pointer-events:none;
-  background:radial-gradient(ellipse at 50% 50%, rgba(255,252,245,0.0) 0%, transparent 100%);
-  transition:background 0.4s ease;
+  background:transparent; transition:background 0.4s ease;
 }
 .doorLightActive {
-  background:radial-gradient(ellipse at 50% 50%, rgba(255,252,245,0.18) 0%, rgba(255,250,240,0.06) 50%, transparent 75%);
   animation:lightFade 2.2s ease-out forwards;
 }
 @keyframes lightFade {
-  0%  { background:radial-gradient(ellipse at 50% 50%,rgba(255,252,245,0.0) 0%,transparent 100%); }
+  0%  { background:transparent; }
   25% { background:radial-gradient(ellipse at 50% 50%,rgba(255,252,245,0.45) 0%,rgba(255,250,240,0.15) 55%,transparent 80%); }
   100%{ background:radial-gradient(ellipse at 50% 50%,rgba(255,252,245,0.1) 0%,rgba(255,250,240,0.03) 50%,transparent 70%); }
 }
-
-/* Flash */
 .flash {
   position:fixed; inset:0; z-index:60; pointer-events:none;
   background:rgba(255,252,245,1);
@@ -266,26 +208,20 @@
   display:flex; flex-direction:column; align-items:center;
   justify-content:flex-end; overflow:hidden;
 }
-
-/* Room background — warm purple night */
 .roomBg {
   position:absolute; inset:0;
   background:
-    radial-gradient(ellipse at 50% 0%,   rgba(255,200,80,0.18) 0%,  transparent 50%),
-    radial-gradient(ellipse at 15% 85%,  rgba(180,80,255,0.15) 0%,  transparent 40%),
-    radial-gradient(ellipse at 85% 85%,  rgba(255,80,160,0.15) 0%,  transparent 40%),
+    radial-gradient(ellipse at 50% 0%,rgba(255,200,80,0.18) 0%,transparent 50%),
+    radial-gradient(ellipse at 15% 85%,rgba(180,80,255,0.15) 0%,transparent 40%),
+    radial-gradient(ellipse at 85% 85%,rgba(255,80,160,0.15) 0%,transparent 40%),
     linear-gradient(180deg,#06001a 0%,#120228 50%,#0a0120 100%);
 }
-
-/* Floor */
 .roomFloor {
   position:absolute; bottom:0; left:0; right:0;
   height:22%;
   background:linear-gradient(180deg,#180030 0%,#0a001a 100%);
   border-top:1px solid rgba(180,80,255,0.15);
 }
-
-/* Fairy lights top */
 .fairyLights {
   position:absolute; top:0; left:0; right:0; height:70px; pointer-events:none;
 }
@@ -300,20 +236,16 @@
 }
 @keyframes bulbGlow {
   0%,100%{ opacity:0.45; filter:brightness(0.7); }
-  50%    { opacity:1;    filter:brightness(1.5); }
+  50%    { opacity:1; filter:brightness(1.5); }
 }
-
-/* Wall decor — streamer */
 .streamer {
-  position:absolute; bottom:18%; width:3px;
-  border-radius:100px;
+  position:absolute; bottom:18%; width:3px; border-radius:100px;
   transform-origin:top center;
   animation:streamerWave var(--d,3s) ease-in-out infinite var(--delay,0s);
-  will-change:transform;
 }
 @keyframes streamerWave {
-  0%,100%{ transform:rotate(var(--tilt,3deg)) skewX(0deg); }
-  50%    { transform:rotate(calc(var(--tilt,3deg) * -1.2)) skewX(3deg); }
+  0%,100%{ transform:rotate(var(--tilt,3deg)); }
+  50%    { transform:rotate(calc(var(--tilt,3deg)*-1.2)) skewX(3deg); }
 }
 
 /* Balloon */
@@ -327,25 +259,16 @@
 .balloonBody {
   border-radius:50% 50% 45% 45%;
   box-shadow:inset -5px -5px 10px rgba(0,0,0,0.25),inset 4px 4px 8px rgba(255,255,255,0.3);
-  position:relative; transition:transform 0.15s ease;
+  position:relative;
 }
 .balloonBody::before {
   content:''; position:absolute;
   top:14%; left:18%; width:28%; height:22%;
-  border-radius:50%;
-  background:rgba(255,255,255,0.35);
-  transform:rotate(-30deg);
+  border-radius:50%; background:rgba(255,255,255,0.35); transform:rotate(-30deg);
 }
-.balloonTie {
-  width:5px; height:9px; border-radius:2px; margin-top:-1px;
-}
-.balloonString {
-  width:1px; background:rgba(255,255,255,0.28);
-}
-/* Popped balloon vanishes instantly */
-.balloonPopped {
-  animation:popOut 0.25s ease-out forwards !important;
-}
+.balloonTie { width:5px; height:9px; border-radius:2px; margin-top:-1px; }
+.balloonString { width:1px; background:rgba(255,255,255,0.28); }
+.balloonPopped { animation:popOut 0.25s ease-out forwards !important; }
 @keyframes flyUp {
   0%   { transform:translateY(0) translateX(0) rotate(var(--tilt,3deg)); opacity:0; }
   6%   { opacity:1; }
@@ -364,14 +287,13 @@
   position:absolute; bottom:18%;
   display:flex; flex-direction:column; align-items:center;
   animation:charBounce var(--d,1.2s) ease-in-out infinite var(--delay,0s);
-  will-change:transform;
 }
 @keyframes charBounce {
   0%,100%{ transform:translateY(0); }
   50%    { transform:translateY(-10px); }
 }
 
-/* Table */
+/* Table + Cake */
 .tableWrap {
   position:absolute; bottom:18%;
   display:flex; flex-direction:column; align-items:center;
@@ -388,67 +310,52 @@
   background:linear-gradient(180deg,#2d004d,#1a0030);
   clip-path:polygon(5% 0%,95% 0%,88% 100%,12% 100%);
 }
-
-/* Cake */
 .cakeWrap {
   display:flex; flex-direction:column; align-items:center;
   cursor:pointer; position:relative; z-index:20;
   animation:cakePulse 2.2s ease-in-out infinite;
-  will-change:filter,transform;
   margin-bottom:-4px;
 }
 @keyframes cakePulse {
   0%,100%{ filter:drop-shadow(0 0 10px rgba(255,180,80,0.4)); }
   50%    { filter:drop-shadow(0 0 28px rgba(255,180,80,0.9)); }
 }
-.cakeTier {
-  border-radius:4px 4px 2px 2px;
-  position:relative; overflow:hidden;
-}
-/* Frosting drip */
+.cakeTier { border-radius:4px 4px 2px 2px; position:relative; overflow:hidden; }
 .cakeTier::after {
   content:''; position:absolute;
   top:0; left:0; right:0; height:6px;
-  background:rgba(255,255,255,0.35);
-  border-radius:0 0 50% 50%;
+  background:rgba(255,255,255,0.35); border-radius:0 0 50% 50%;
 }
 .cakeTap {
   font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
-  color:rgba(255,255,255,0.55);
-  animation:pulse 1.8s ease-in-out infinite; margin-top:4px;
+  color:rgba(255,255,255,0.55); animation:pulse 1.8s ease-in-out infinite; margin-top:4px;
 }
-@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
-
-/* Candles */
 .candleWrap {
   position:absolute; bottom:100%; left:50%; transform:translateX(-50%);
   display:flex; gap:min(3vw,14px); padding-bottom:2px;
 }
-.candle {
-  display:flex; flex-direction:column; align-items:center;
-}
-.candleBody {
-  width:7px; border-radius:2px 2px 0 0;
-}
+.candle { display:flex; flex-direction:column; align-items:center; }
+.candleBody { width:7px; border-radius:2px 2px 0 0; }
 .candleFlame {
   width:7px; height:12px;
   background:radial-gradient(ellipse at 50% 90%,#ffd700,#ff6600 60%,transparent 100%);
   border-radius:50% 50% 20% 20%;
-  animation:flicker 0.4s ease-in-out infinite alternate;
-  filter:blur(0.5px);
+  animation:flicker 0.4s ease-in-out infinite alternate; filter:blur(0.5px);
 }
 @keyframes flicker {
-  0% { transform:scaleX(1) scaleY(1) rotate(-1deg); opacity:0.95; }
+  0%  { transform:scaleX(1) scaleY(1) rotate(-1deg); opacity:0.95; }
   100%{ transform:scaleX(0.85) scaleY(1.1) rotate(1deg); opacity:1; }
 }
 
-/* ── UI Cards ───────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════
+   UI CARDS
+══════════════════════════════════════════════════════ */
 .card {
   background:rgba(8,0,20,0.9);
   border:1px solid rgba(180,80,255,0.28);
   border-radius:2rem;
-  padding:clamp(1.8rem,5vw,3rem) clamp(1.4rem,4vw,2.5rem);
-  max-width:min(90vw,460px); width:100%;
+  padding:clamp(1.6rem,5vw,3rem) clamp(1.4rem,4vw,2.5rem);
+  width:min(88vw,460px);
   display:flex; flex-direction:column; align-items:center; gap:1.1rem;
   text-align:center; backdrop-filter:blur(16px);
   box-shadow:0 0 60px rgba(140,60,255,0.2),0 0 120px rgba(255,80,160,0.08);
@@ -459,7 +366,7 @@
   background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
 }
 .cardIcon {
-  font-size:clamp(3.5rem,12vw,5.5rem);
+  font-size:clamp(3rem,10vw,5rem);
   animation:iconFloat 2.8s ease-in-out infinite;
   filter:drop-shadow(0 8px 24px rgba(255,200,80,0.5));
 }
@@ -468,21 +375,22 @@
   50%    { transform:translateY(-12px) rotate(2deg); }
 }
 .cardTitle {
-  font-size:clamp(1.5rem,5.5vw,2.1rem); font-weight:700; color:#fff;
+  font-size:clamp(1.4rem,5vw,2rem); font-weight:700; color:#fff;
   letter-spacing:-0.02em; line-height:1.2; text-shadow:0 0 40px rgba(200,150,255,0.8);
 }
 .cardSub {
-  font-size:clamp(0.88rem,3vw,1.05rem); color:rgba(255,255,255,0.6);
-  line-height:1.75; max-width:320px;
+  font-size:clamp(0.85rem,2.8vw,1rem); color:rgba(255,255,255,0.6);
+  line-height:1.75; max-width:340px;
 }
 
-/* Buttons */
+/* ── Buttons ────────────────────────────────────────── */
 .btn {
-  padding:0.9rem 2.6rem; border-radius:100px; border:none; cursor:pointer;
+  padding:0.85rem 2.4rem; border-radius:100px; border:none; cursor:pointer;
   font-family:var(--font-poppins),'Poppins',sans-serif;
-  font-size:1rem; font-weight:700; letter-spacing:0.04em; color:#fff;
+  font-size:clamp(0.9rem,2.5vw,1rem); font-weight:700; letter-spacing:0.04em; color:#fff;
   position:relative; overflow:hidden; isolation:isolate;
   transition:transform 0.18s ease,box-shadow 0.18s ease; will-change:transform;
+  white-space:nowrap;
 }
 .btn::before {
   content:''; position:absolute; inset:0;
@@ -497,7 +405,7 @@
 .btn:active { transform:scale(0.97); }
 .btn:disabled { opacity:0.4; cursor:not-allowed; transform:none !important; }
 
-/* Dots */
+/* ── Progress dots ──────────────────────────────────── */
 .dots { display:flex; gap:7px; align-items:center; justify-content:center; }
 .dot {
   width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.2);
@@ -506,49 +414,50 @@
 .dotActive { background:#fff; box-shadow:0 0 10px rgba(255,255,255,0.8); width:24px; border-radius:100px; }
 .dotDone   { background:rgba(180,79,255,0.8); }
 
-/* Confetti */
+/* ── Confetti ───────────────────────────────────────── */
 .confettiPiece {
   position:fixed; pointer-events:none; z-index:50;
   animation:cfall var(--dur,3.5s) ease-in forwards var(--del,0s); opacity:0;
-  will-change:transform,opacity;
 }
 @keyframes cfall {
   0%  { opacity:1; transform:translateY(-5vh) translateX(0) rotate(0deg); }
   100%{ opacity:0; transform:translateY(108vh) translateX(var(--dx,0px)) rotate(700deg); }
 }
 
-/* Countdown */
+/* ── Countdown ──────────────────────────────────────── */
 .countNum {
-  font-size:clamp(7rem,24vw,11rem); font-weight:800; line-height:1;
+  font-size:clamp(6rem,22vw,10rem); font-weight:800; line-height:1;
   display:block; text-align:center;
   background:linear-gradient(135deg,#fff 0%,#ffca6e 40%,#ff79c6 80%,#b44fff 100%);
   -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
   filter:drop-shadow(0 0 50px rgba(255,180,80,0.8));
 }
 
-/* Song bar */
+/* ── Song bar ───────────────────────────────────────── */
 .songBar { width:100%; max-width:280px; height:4px; background:rgba(255,255,255,0.1); border-radius:100px; overflow:hidden; }
 .songFill { height:100%; border-radius:100px; background:linear-gradient(90deg,#b44fff,#ff4fa7,#ff9a3c); box-shadow:0 0 10px rgba(180,79,255,0.7); transition:width 0.1s linear; }
 .songLabel { font-size:0.82rem; color:rgba(255,255,255,0.5); display:flex; align-items:center; gap:0.4rem; }
 .noteAnim { display:inline-block; animation:noteBounce 0.8s ease-in-out infinite alternate; }
 @keyframes noteBounce { from{transform:translateY(0)} to{transform:translateY(-4px)} }
 
-/* Wish card */
+/* ══════════════════════════════════════════════════════
+   WISH CARD  — scrollable, no empty space
+══════════════════════════════════════════════════════ */
 .wishCard {
   background: rgba(8,0,20,0.92);
   border: 1px solid rgba(255,180,80,0.22);
   border-radius: 1.8rem;
-  padding: clamp(1.4rem,4vw,2.2rem) clamp(1.2rem,4vw,2rem);
-  width: min(92vw, 480px);
-  height: fit-content;
-  max-height: 86vh;
+  padding: clamp(1.4rem,4vw,2.4rem) clamp(1.2rem,4vw,2.2rem);
+  width: min(90vw, 500px);
+  /* Scroll only when content overflows, no extra space */
+  max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.95rem;
   text-align: center;
   backdrop-filter: blur(16px);
   box-shadow: 0 0 80px rgba(255,100,180,0.22), 0 0 160px rgba(180,100,255,0.1);
@@ -557,246 +466,212 @@
   box-sizing: border-box;
   scrollbar-width: thin;
   scrollbar-color: rgba(180,79,255,0.35) transparent;
-  /* Force height to content */
-  align-self: center;
-  flex-shrink: 0;
 }
 .wishCard::-webkit-scrollbar { width: 3px; }
 .wishCard::-webkit-scrollbar-track { background: transparent; }
-.wishCard::-webkit-scrollbar-thumb {
-  background: rgba(180,79,255,0.35);
-  border-radius: 100px;
-}
+.wishCard::-webkit-scrollbar-thumb { background: rgba(180,79,255,0.4); border-radius:100px; }
 .wishCard::before {
-  content:''; position:absolute; inset:0;
+  content:''; position:absolute; inset:0; border-radius:inherit; overflow:hidden;
   background:conic-gradient(from 0deg,transparent 0deg,rgba(180,79,255,0.05) 60deg,transparent 120deg,rgba(255,79,167,0.05) 180deg,transparent 240deg,rgba(255,154,60,0.05) 300deg,transparent 360deg);
   animation:spinbg 12s linear infinite; pointer-events:none;
-  border-radius: inherit;
-  overflow: hidden;
 }
 @keyframes spinbg { to{ transform:rotate(360deg); } }
+
 .wishName {
-  font-size:clamp(1.8rem,7vw,2.8rem); font-weight:800; letter-spacing:-0.025em; line-height:1.1;
+  font-size:clamp(1.7rem,6.5vw,2.6rem); font-weight:800; letter-spacing:-0.025em; line-height:1.15;
   background:linear-gradient(135deg,#fff 0%,#ffca6e 30%,#ff79c6 65%,#b44fff 100%);
   -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
 }
 .wishMsg {
-  font-size: clamp(0.88rem, 3.5vw, 1.02rem);
-  color: rgba(255,255,255,0.78);
-  line-height: 1.8;
-  width: 100%;
-  max-width: 100%;
-  word-break: break-word;
+  font-size:clamp(0.88rem,2.8vw,1rem);
+  color:rgba(255,255,255,0.8);
+  line-height:1.82;
+  width:100%; max-width:100%;
+  word-break:break-word;
+  text-align:center;
 }
 .wishEmoji {
-  font-size:clamp(1.3rem,4.5vw,1.8rem);
-  letter-spacing:0.2rem;
+  font-size:clamp(1.2rem,4vw,1.7rem); letter-spacing:0.2rem;
   animation:emojiDance 1.6s ease-in-out infinite alternate;
 }
-@keyframes emojiDance { from{transform:translateY(0)} to{transform:translateY(-8px)} }
+@keyframes emojiDance { from{transform:translateY(0)} to{transform:translateY(-7px)} }
+
 .poweredBy {
   display:inline-flex; align-items:center; gap:0.4rem;
-  padding:0.5rem 1.2rem; border-radius:100px;
+  padding:0.48rem 1.1rem; border-radius:100px;
   background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12);
-  margin-top:0.5rem;
-  text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  cursor: pointer;
+  margin-top:0.3rem; text-decoration:none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  flex-shrink:0;
 }
-.poweredBy:hover {
-  background: rgba(180,79,255,0.15);
-  border-color: rgba(180,79,255,0.4);
-  transform: translateY(-2px);
-}
-.poweredByText  { font-size:0.78rem; color:rgba(255,255,255,0.45); letter-spacing:0.06em; }
+.poweredBy:hover { background:rgba(180,79,255,0.15); border-color:rgba(180,79,255,0.4); transform:translateY(-2px); }
+.poweredByText  { font-size:0.75rem; color:rgba(255,255,255,0.45); letter-spacing:0.06em; }
 .poweredByBrand {
-  font-size:0.78rem; font-weight:700; letter-spacing:0.06em;
+  font-size:0.75rem; font-weight:700; letter-spacing:0.06em;
   background:linear-gradient(135deg,#b44fff,#ff4fa7);
   -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
 }
-.poweredByDot { font-size:0.78rem; color:rgba(255,255,255,0.3); }
+.poweredByDot { font-size:0.75rem; color:rgba(255,255,255,0.3); }
 
-/* Hint / overlay helpers */
+/* ── Hints + overlays ───────────────────────────────── */
 .hint {
-  font-size:clamp(1rem,4vw,1.4rem); font-weight:600; color:#fff;
+  font-size:clamp(0.95rem,3.5vw,1.3rem); font-weight:600; color:#fff;
   text-shadow:0 0 30px rgba(255,180,100,0.9),0 2px 8px rgba(0,0,0,0.9);
-  animation:breathe 2.4s ease-in-out infinite; text-align:center; max-width:min(90vw,400px);
+  animation:breathe 2.4s ease-in-out infinite; text-align:center; max-width:min(88vw,420px);
 }
 @keyframes breathe {
   0%,100%{ opacity:0.8; transform:translateY(0); }
-  50%    { opacity:1;   transform:translateY(-4px); }
+  50%    { opacity:1; transform:translateY(-4px); }
 }
 .tapLabel {
-  font-size:0.82rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase;
+  font-size:0.78rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase;
   color:rgba(255,255,255,0.5); animation:pulse2 1.8s ease-in-out infinite;
 }
 @keyframes pulse2 { 0%,100%{opacity:0.4} 50%{opacity:1} }
+@keyframes pulse  { 0%,100%{opacity:0.4} 50%{opacity:1} }
 
 .overlayCenter {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 30;
-  padding: clamp(1rem, 4vw, 2rem);
-  overflow: hidden;
-  box-sizing: border-box;
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  z-index:30; padding:clamp(0.75rem,3vw,1.5rem);
+  overflow:hidden; box-sizing:border-box;
 }
 .overlayBottom {
   position:fixed; inset:0; display:flex; flex-direction:column;
   align-items:center; justify-content:flex-end;
-  padding-bottom:clamp(2rem,7vh,4rem); z-index:30; pointer-events:none;
+  padding-bottom:clamp(1.5rem,6vh,4rem); z-index:30; pointer-events:none;
 }
 .overlayBottomInner {
   pointer-events:all; display:flex; flex-direction:column;
-  align-items:center; gap:1rem; text-align:center; max-width:min(90vw,440px);
-}
-
-@media (max-width:420px) {
-  .doorUnit { width:78vw; height:117vw; }
-  .card { padding:1.4rem 1.1rem; border-radius:1.5rem; }
-  .wishCard { padding:1.2rem 1rem; border-radius:1.4rem; gap:0.75rem; }
-  .btn { padding:0.78rem 1.8rem; font-size:0.9rem; }
-}
-
-@media (max-height: 680px) {
-  .wishCard { max-height: 82vh; gap:0.6rem; }
-  .wishMsg { font-size: 0.82rem; line-height: 1.65; }
-  .wishName { font-size: clamp(1.4rem,6vw,2rem); }
-  .wishEmoji { font-size: 1.1rem; }
+  align-items:center; gap:0.9rem; text-align:center; max-width:min(88vw,440px);
 }
 
 /* ══════════════════════════════════════════════════════
    ROCKET FIREWORKS
 ══════════════════════════════════════════════════════ */
-.rocketScene {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-/* Rocket trail going up */
+.rocketScene { position:fixed; inset:0; z-index:40; pointer-events:none; overflow:hidden; }
 .rocket {
-  position: absolute;
-  bottom: -40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: rocketUp var(--dur, 1.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards var(--del, 0s);
-  will-change: transform, opacity;
-  opacity: 0;
+  position:absolute; bottom:-40px;
+  display:flex; flex-direction:column; align-items:center;
+  animation:rocketUp var(--dur,1.2s) cubic-bezier(0.25,0.46,0.45,0.94) forwards var(--del,0s);
+  opacity:0;
 }
 @keyframes rocketUp {
-  0%   { transform: translateY(0)     scale(1);    opacity: 1; }
-  85%  { transform: translateY(var(--dist, -70vh)) scale(0.9); opacity: 1; }
-  100% { transform: translateY(var(--dist, -70vh)) scale(0);   opacity: 0; }
+  0%  { transform:translateY(0) scale(1); opacity:1; }
+  85% { transform:translateY(var(--dist,-70vh)) scale(0.9); opacity:1; }
+  100%{ transform:translateY(var(--dist,-70vh)) scale(0); opacity:0; }
 }
-
-.rocketBody {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  filter: drop-shadow(0 0 8px rgba(255,200,80,0.8));
-}
-
-/* Rocket trail smoke */
+.rocketBody { font-size:clamp(1.4rem,4.5vw,2.2rem); filter:drop-shadow(0 0 8px rgba(255,200,80,0.8)); }
 .rocketTrail {
-  width: 3px;
-  height: 30px;
-  background: linear-gradient(180deg, rgba(255,180,60,0.8) 0%, transparent 100%);
-  border-radius: 100px;
-  margin-top: -4px;
+  width:3px; height:28px;
+  background:linear-gradient(180deg,rgba(255,180,60,0.8) 0%,transparent 100%);
+  border-radius:100px; margin-top:-4px;
 }
-
-/* Burst explosion at peak */
 .burst {
-  position: absolute;
-  pointer-events: none;
-  animation: burstAnim var(--bdur, 0.7s) ease-out forwards var(--bdel, 0s);
-  opacity: 0;
+  position:absolute; pointer-events:none;
+  animation:burstAnim var(--bdur,0.7s) ease-out forwards var(--bdel,0s); opacity:0;
 }
 @keyframes burstAnim {
-  0%   { transform: scale(0);   opacity: 1; }
-  40%  { transform: scale(1);   opacity: 1; }
-  100% { transform: scale(1.8); opacity: 0; }
+  0%  { transform:scale(0); opacity:1; }
+  40% { transform:scale(1); opacity:1; }
+  100%{ transform:scale(1.8); opacity:0; }
 }
-
-/* Individual spark from burst */
 .spark {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  animation: sparkFly var(--sdur, 0.8s) ease-out forwards var(--sdel, 0s);
-  opacity: 0;
+  position:absolute; width:6px; height:6px; border-radius:50%;
+  animation:sparkFly var(--sdur,0.8s) ease-out forwards var(--sdel,0s); opacity:0;
 }
 @keyframes sparkFly {
-  0%   { transform: translate(0, 0) scale(1);   opacity: 1; }
-  100% { transform: translate(var(--sx, 0px), var(--sy, -60px)) scale(0); opacity: 0; }
+  0%  { transform:translate(0,0) scale(1); opacity:1; }
+  100%{ transform:translate(var(--sx,0px),var(--sy,-60px)) scale(0); opacity:0; }
 }
-
-/* Screen flash on burst */
 .rocketFlash {
-  position: fixed;
-  inset: 0;
-  z-index: 55;
-  pointer-events: none;
-  animation: flashOut 0.5s ease-out forwards;
+  position:fixed; inset:0; z-index:55; pointer-events:none;
+  animation:flashOut 0.5s ease-out forwards;
 }
-@keyframes flashOut {
-  0%   { opacity: 0.6; }
-  100% { opacity: 0; }
+@keyframes flashOut { 0%{opacity:0.6} 100%{opacity:0} }
+
+/* ══════════════════════════════════════════════════════
+   HB TITLE SCREEN
+══════════════════════════════════════════════════════ */
+.hbScreen {
+  position:fixed; inset:0; z-index:35;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1rem; pointer-events:none;
+  padding:1rem;
+}
+.hbTitle {
+  font-size:clamp(2rem,7vw,3.8rem); font-weight:800;
+  letter-spacing:-0.02em; line-height:1.1; text-align:center;
+  background:linear-gradient(135deg,#fff 0%,#ffca6e 30%,#ff79c6 65%,#b44fff 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter:drop-shadow(0 0 40px rgba(255,180,80,0.6));
+  max-width:min(90vw,600px);
+}
+.hbSongCard {
+  background:rgba(8,0,20,0.88);
+  border:1px solid rgba(180,80,255,0.3); border-radius:1.5rem;
+  padding:clamp(1rem,3vw,1.6rem) clamp(1.2rem,4vw,2.2rem);
+  display:flex; flex-direction:column; align-items:center; gap:0.8rem;
+  pointer-events:all; backdrop-filter:blur(14px);
+  box-shadow:0 0 50px rgba(140,60,255,0.2);
+  width:min(88vw,340px); text-align:center;
 }
 
 /* ══════════════════════════════════════════════════════
-   HAPPY BIRTHDAY TITLE SCREEN
+   RESPONSIVE BREAKPOINTS
 ══════════════════════════════════════════════════════ */
-.hbScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 35;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2rem;
-  pointer-events: none;
+
+/* ── Small phones (≤380px) ──────────────────────────── */
+@media (max-width:380px) {
+  .doorUnit  { width:82vw; height:123vw; }
+  .card      { padding:1.3rem 1rem; border-radius:1.5rem; gap:0.9rem; }
+  .wishCard  { padding:1.1rem 0.9rem; border-radius:1.4rem; gap:0.8rem; }
+  .btn       { padding:0.75rem 1.6rem; font-size:0.88rem; }
+  .wishName  { font-size:clamp(1.5rem,7vw,2rem); }
+  .countNum  { font-size:clamp(5rem,22vw,8rem); }
 }
 
-.hbTitle {
-  font-size: clamp(2.2rem, 8vw, 4rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  text-align: center;
-  background: linear-gradient(135deg, #fff 0%, #ffca6e 30%, #ff79c6 65%, #b44fff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 40px rgba(255,180,80,0.6));
-  max-width: min(90vw, 600px);
+/* ── Tablets (640px–1023px) ─────────────────────────── */
+@media (min-width:640px) {
+  .doorUnit   { width:clamp(260px,40vw,340px); height:clamp(390px,60vw,510px); }
+  .card       { width:min(80vw,480px); padding:2rem 2.4rem; }
+  .wishCard   { width:min(78vw,520px); padding:2rem 2.4rem; gap:1.1rem; }
+  .wishName   { font-size:clamp(1.9rem,4vw,2.8rem); }
+  .wishMsg    { font-size:clamp(0.92rem,2vw,1.05rem); }
+  .hbTitle    { font-size:clamp(2.4rem,5.5vw,3.8rem); }
+  .hbSongCard { width:min(70vw,380px); padding:1.6rem 2.2rem; }
+  .countNum   { font-size:clamp(7rem,18vw,10rem); }
 }
 
-.hbSub {
-  font-size: clamp(0.85rem, 3vw, 1.1rem);
-  color: rgba(255,255,255,0.65);
-  text-align: center;
-  letter-spacing: 0.08em;
+/* ── Laptops (1024px+) ──────────────────────────────── */
+@media (min-width:1024px) {
+  .doorUnit   { width:320px; height:480px; }
+  .card       { width:460px; }
+  .wishCard   { width:540px; max-height:88vh; padding:2.4rem 2.6rem; gap:1.2rem; }
+  .wishName   { font-size:2.6rem; }
+  .wishMsg    { font-size:1rem; }
+  .hbTitle    { font-size:3.6rem; }
+  .hbSongCard { width:360px; }
 }
 
-.hbSongCard {
-  background: rgba(8,0,20,0.88);
-  border: 1px solid rgba(180,80,255,0.3);
-  border-radius: 1.5rem;
-  padding: 1.4rem 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.8rem;
-  pointer-events: all;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 0 50px rgba(140,60,255,0.2);
-  min-width: min(80vw, 320px);
-  text-align: center;
+/* ── Large screens (1440px+) ────────────────────────── */
+@media (min-width:1440px) {
+  .doorUnit   { width:360px; height:540px; }
+  .card       { width:500px; padding:2.6rem 3rem; }
+  .wishCard   { width:580px; padding:2.6rem 3rem; gap:1.3rem; }
+  .wishName   { font-size:2.9rem; }
+  .wishMsg    { font-size:1.08rem; line-height:1.9; }
+  .hbTitle    { font-size:4rem; }
+}
+
+/* ── Short screens (height ≤ 650px) ─────────────────── */
+@media (max-height:650px) {
+  .wishCard   { max-height:calc(100dvh - 1rem); gap:0.65rem; padding:1rem; }
+  .wishName   { font-size:clamp(1.3rem,5vw,1.8rem); }
+  .wishMsg    { font-size:0.82rem; line-height:1.65; }
+  .wishEmoji  { font-size:1rem; }
+  .hbTitle    { font-size:clamp(1.6rem,5vw,2.5rem); }
+  .hbSongCard { padding:0.9rem 1.4rem; gap:0.6rem; }
+  .card       { gap:0.8rem; padding:1.2rem 1.4rem; }
+  .countNum   { font-size:clamp(5rem,20vw,8rem); }
 }

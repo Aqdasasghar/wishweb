@@ -776,38 +776,37 @@ function BirthdayExperience() {
               <motion.div className={styles.wishEmoji}
                 initial={{ opacity:0, y:-20 }} animate={{ opacity:1, y:0 }}
                 transition={{ delay:0.2 }}>
-                🎂 🌹 💜
+                🎂 ❤️ �
               </motion.div>
               <motion.h1 className={styles.wishName}
                 initial={{ scale:0.3, opacity:0, filter:"blur(16px)" }}
                 animate={{ scale:1, opacity:1, filter:"blur(0px)" }}
                 transition={{ delay:0.4, duration:0.9, ease:[0.34,1.56,0.64,1] }}>
-                Happy Birthday, Mustafa!
+                Happy Birthday, Mustafa! ❤️🎂
               </motion.h1>
               <motion.p className={styles.wishMsg}
                 initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }}
                 transition={{ delay:0.75, duration:0.7 }}>
-                Mustafa, aaj ka din tumhara hai — poora ka poora.
+                First of all, I pray that Allah blesses you with endless happiness, success, good health and everything your heart desires. Ameen! 🤲🏻❤️
                 <br/><br/>
-                Dua hai ke Allah tumhe woh khushiyan de jo lafzon mein
-                bayan na ho sakein. Tumhari zindagi mein har subah nai
-                umeed le kar aaye, aur har raat chain aur sukoon le kar jaaye.
+                Tum meri zindagi ka bohat hi special hissa ho. I feel so lucky to have you in my life. ❤️ Tumhari khushi mere liye bohat matter karti hai, aur meri hamesha yehi dua hai ke tumhari zindagi mein kabhi khushiyon ki kami na ho.
                 <br/><br/>
-                Tum is rishtey mein sirf ek naam nahi ho — tum is ghar
-                ki muskaan ka hissa ban chuke ho. Allah tumhari har dua
-                qabool kare, har raah aasaan kare, aur hamesha apni
-                rehmat ki chhaon mein rakhay.
+                I may not always express my feelings perfectly, but you truly mean so much to me. Tumhari smile, tumhari baatein aur tumhara saath mere liye bohat precious hai. 🥹❤️
                 <br/><br/>
-                <em style={{ color:"rgba(255,200,220,0.9)", fontStyle:"normal", fontWeight:600 }}>
-                  Janamdin Mubarak ho, mere pyare Mustafa.
+                May every new year of your life bring you closer to your dreams. Allah tumhein har buri nazar se bachaye, tumhari har mushkil asaan kare aur hum dono ka saath hamesha khushiyon aur mohabbat se bhara rakhe. Ameen! ❤️
+                <br/><br/>
+                I want to see you achieve everything you've ever dreamed of, and I hope I get to celebrate countless more birthdays with you.
+                <br/><br/>
+                <em style={{ color:"rgba(255,200,220,0.95)", fontStyle:"normal", fontWeight:600 }}>
+                  Happy Birthday once again, my favourite person, my Mustafa! ❤️🫶🏻
                 </em>
-                <br/>
-                <span style={{ opacity:0.7 }}>— Tumhari apni 🌸</span>
+                <br/><br/>
+                <span style={{ color:"rgba(255,160,180,0.9)", fontWeight:600 }}>Love you so much! ❤️</span>
               </motion.p>
               <motion.div className={styles.wishEmoji}
                 initial={{ opacity:0 }} animate={{ opacity:1 }}
                 transition={{ delay:1.1 }}>
-                💜 🌹 ✨ 🎁 🌟
+                ❤️ 🫶� ✨ 🎁 🌟
               </motion.div>
               <motion.a
                 href="https://codeverza.com"
